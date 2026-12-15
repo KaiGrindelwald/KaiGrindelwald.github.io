@@ -1,0 +1,102 @@
+GIMP Palette
+Name: Kai Bay (full)
+Columns: 8
+#
+ 43  34  54	Outline ol
+ 59 122  62	Grass g0
+ 88 162  76	Grass g1
+124 195  94	Grass g2
+174 224 126	Grass g3
+ 36  92  54	Tall grass tg0
+ 63 138  67	Tall grass tg1
+ 98 180  82	Tall grass tg2
+147 216 108	Tall grass tg3
+ 23  63  53	Trees t0
+ 36  96  63	Trees t1
+ 59 138  74	Trees t2
+ 98 176  90	Trees t3
+154 214 114	Trees t4
+ 74  50  40	Trunk tr0
+116  80  58	Trunk tr1
+ 31 107  58	Palm leaves pf0
+ 47 154  72	Palm leaves pf1
+ 92 200  90	Palm leaves pf2
+162 236 120	Palm leaves pf3
+107  74  46	Palm trunk pl0
+154 108  64	Palm trunk pl1
+196 149  86	Palm trunk pl2
+217 169  94	Sand sd0
+236 199 133	Sand sd1
+247 223 166	Sand sd2
+255 241 207	Sand sd3
+169 132  90	Dirt path p0
+207 174 124	Dirt path p1
+230 204 151	Dirt path p2
+246 230 188	Dirt path p3
+111 106 134	Stone s0
+152 147 173	Stone s1
+195 191 211	Stone s2
+230 228 239	Stone s3
+ 31  79 154	Water w0
+ 47 116 200	Water w1
+ 86 163 230	Water w2
+168 220 250	Water w3
+165 135 111	Walls c0
+210 184 150	Walls c1
+239 220 188	Walls c2
+255 244 223	Walls c3
+ 78  46  34	Wood wd0
+122  74  48	Wood wd1
+168 108  68	Wood wd2
+210 154  98	Wood wd3
+110  34  49	Red roof r0
+168  52  60	Red roof r1
+217  80  63	Red roof r2
+244 131  94	Red roof r3
+ 37  51 110	Blue roof b0
+ 53  82 168	Blue roof b1
+ 79 122 214	Blue roof b2
+134 172 240	Blue roof b3
+ 22  72  79	Teal l0
+ 33 120 124	Teal l1
+ 51 168 156	Teal l2
+120 216 194	Teal l3
+ 51  29  90	Violet v0
+ 82  52 147	Violet v1
+124  82 196	Violet v2
+173 134 236	Violet v3
+126  63  23	Orange o0
+184  98  36	Orange o1
+228 140  52	Orange o2
+246 191 102	Orange o3
+154 106  16	Gold y0
+216 158  28	Gold y1
+246 205  60	Gold y2
+255 240 138	Gold y3
+ 61  66  86	Metal m0
+100 108 134	Metal m1
+152 160 184	Metal m2
+207 213 227	Metal m3
+ 44  90 134	Glass gl0
+ 79 140 196	Glass gl1
+140 198 238	Glass gl2
+223 244 255	Glass gl3
+199 125  86	Skin sk0
+241 191 148	Skin sk1
+ 34  26  46	Hair hr0
+ 62  49  80	Hair hr1
+ 30  90 140	Jacket ja0
+ 47 134 200	Jacket ja1
+ 95 176 234	Jacket ja2
+ 46  42  68	Trousers pn0
+ 74  68 102	Trousers pn1
+ 27  27  38	Headphones/shoes hp0
+255 106  92	Headphones/shoes hp1
+185 194 214	Lab coat coat0
+238 242 250	Lab coat coat1
+255  95 162	Accents pk
+ 79 240 238	Accents cy
+255 255 255	Accents wh
+232  64  74	Accents rd
+255 216  74	Accents fy
+127 184 255	Accents fb

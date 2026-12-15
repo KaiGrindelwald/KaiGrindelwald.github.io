@@ -1,0 +1,21 @@
+{
+  "name": "kai-bay",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "python3 scripts/gen_site.py content/projects.json public/assets/world.json && python3 scripts/gen_images.py && tsc && vite build",
+    "build:web": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  },
+  "private": true,
+  "type": "module"
+}

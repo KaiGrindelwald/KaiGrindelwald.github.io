@@ -1,0 +1,44 @@
+GIMP Palette
+Name: Kai Bay (characters)
+Columns: 8
+#
+ 43  34  54	Outline ol
+165 135 111	Walls c0
+210 184 150	Walls c1
+239 220 188	Walls c2
+255 244 223	Walls c3
+ 78  46  34	Wood wd0
+122  74  48	Wood wd1
+168 108  68	Wood wd2
+210 154  98	Wood wd3
+ 22  72  79	Teal l0
+ 33 120 124	Teal l1
+ 51 168 156	Teal l2
+120 216 194	Teal l3
+ 51  29  90	Violet v0
+ 82  52 147	Violet v1
+124  82 196	Violet v2
+173 134 236	Violet v3
+154 106  16	Gold y0
+216 158  28	Gold y1
+246 205  60	Gold y2
+255 240 138	Gold y3
+199 125  86	Skin sk0
+241 191 148	Skin sk1
+ 34  26  46	Hair hr0
+ 62  49  80	Hair hr1
+ 30  90 140	Jacket ja0
+ 47 134 200	Jacket ja1
+ 95 176 234	Jacket ja2
+ 46  42  68	Trousers pn0
+ 74  68 102	Trousers pn1
+ 27  27  38	Headphones/shoes hp0
+255 106  92	Headphones/shoes hp1
+185 194 214	Lab coat coat0
+238 242 250	Lab coat coat1
+255  95 162	Accents pk
+ 79 240 238	Accents cy
+255 255 255	Accents wh
+232  64  74	Accents rd
+255 216  74	Accents fy
+127 184 255	Accents fb

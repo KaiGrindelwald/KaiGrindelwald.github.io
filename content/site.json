@@ -1,0 +1,41 @@
+{
+  "name": "Agyeya",
+  "headline": "ML researcher (world models, multimodal evaluation) · B.Tech Hons CSE, IIIT Hyderabad",
+  "links": {
+    "github": "https://github.com/KaiGrindelwald",
+    "resume": "/resume.pdf",
+    "email": "[YOUR EMAIL]",
+    "linkedin": null
+  },
+  "about": "Final-year B.Tech (Honours) CSE at IIIT Hyderabad and an ML researcher at PreCog, working on world models and multimodal evaluation. Previously collaborated with Microsoft Research India on open world models and bias. I like building things end to end: models, the systems that serve them, and the interfaces people use to poke at them.",
+  "now": "Finishing a world-models paper at PreCog, polishing the projects in the Arcade, and building this town. [Edit me]",
+  "research": [
+    { "title": "Cross-lingual functional similarity [full paper title]", "venue": "EMNLP 2025", "links": { "paper": null, "code": null } },
+    { "title": "C³PO: a multimodal benchmark for cross-modal composition and counterfactual performance", "venue": "[VENUE / STATUS]", "links": { "paper": null } },
+    { "title": "World models at PreCog [one-line summary once public]", "venue": "in progress", "links": { "demo": "#/game/lab" } }
+  ],
+  "experience": [
+    "ML researcher, PreCog Lab, IIIT Hyderabad",
+    "Research collaboration, Microsoft Research India (open world models, bias)",
+    "Teaching Assistant, Introduction to Neuroeconomics, Monsoon 2026"
+  ],
+  "art": [
+    { "title": "Artwork 1", "src": null, "caption": "[title, year, medium]" },
+    { "title": "Artwork 2", "src": null, "caption": "" },
+    { "title": "Visualisation 1", "src": null, "caption": "" },
+    { "title": "Visualisation 2", "src": null, "caption": "" },
+    { "title": "Artwork 3", "src": null, "caption": "" },
+    { "title": "Artwork 4", "src": null, "caption": "" }
+  ],
+  "music": { "note": "[Tracks or embed] The same tracks play from the Radio tower in the town.", "tracks": [] },
+  "dialogue": {
+    "guide_town": ["Welcome to Clock Gate Bay!", "Every building is a part of Agyeya's work. The signs tell you which.", "The Lab behind me is where the research lives. There's a world model on the big screen inside."],
+    "guide_lab": ["That screen isn't a video. A tiny world model will be dreaming the town square live in your browser.", "The whiteboards are papers, and the desks hold the research projects. Press A to read them."],
+    "kid": ["Every cabinet in the Arcade is a real project.", "Some have live demos. Bet you can't play them all!"],
+    "sign": ["CLOCK GATE BAY", "↑ Lab · Clock Gate · Gallery", "↓ Home · Arcade · Radio · Beach"],
+    "shelf": ["A shelf of papers on world models, JEPA and latent dynamics. [Reading list coming soon]"],
+    "bed": ["A comfy bed. Your Projectdex is saved automatically."],
+    "tv": ["It's showing a speedrun of this very town."],
+    "radio_desk": ["The mixing desk hums. Try the jukebox."]
+  }
+}

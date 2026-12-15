@@ -1,0 +1,233 @@
+{
+  "_doc": "Single source of truth for projects. Both the town (Arcade cabinets, Lab desks) and the plain view render from this file. Order = display order. Fields in [BRACKETS] are placeholders to fill.",
+  "projects": [
+    {
+      "slug": "warehouse-agent",
+      "name": "warehouse-agent",
+      "tagline": "Agentic analytics over a retail data warehouse: plain-English questions answered with SQL plus the policy documents that define the business terms.",
+      "stack": [
+        "Python",
+        "DuckDB",
+        "RAG",
+        "text-to-SQL",
+        "Streamlit"
+      ],
+      "year": 2026,
+      "role": "Solo",
+      "metric": {
+        "value": "96.7%",
+        "label": "execution accuracy on 30 SQL questions (baseline 66.7%)"
+      },
+      "highlights": [
+        "Planner, retriever, SQL agent and synthesizer, with a read-only guard and up to 2 automatic query repairs",
+        "Hybrid retrieval over 11 policy documents (BM25 + dense, reciprocal rank fusion) and rules-aware schema search",
+        "46-question eval scored by execution accuracy, plus a held-out set written after development"
+      ],
+      "links": {
+        "code": "https://github.com/KaiGrindelwald/warehouse-agent",
+        "demo": "https://warehouse-agent.streamlit.app"
+      },
+      "where": "arcade",
+      "flagship": true,
+      "status": "published"
+    },
+    {
+      "slug": "tinyserve",
+      "name": "tinyserve",
+      "tagline": "A small LLM inference engine built from scratch: paged KV-cache, continuous batching and a streaming HTTP API.",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "asyncio",
+        "SSE"
+      ],
+      "year": 2026,
+      "role": "Solo",
+      "metric": {
+        "value": "9.0×",
+        "label": "output throughput vs sequential generate (276 tok/s)"
+      },
+      "highlights": [
+        "KV memory as a pool of fixed-size blocks with per-sequence block tables, freed exactly on completion",
+        "Iteration-level scheduling: requests join and leave the decode batch every step",
+        "Tests check token-level equivalence with Hugging Face generation and concurrent SSE streams"
+      ],
+      "links": {
+        "code": "https://github.com/KaiGrindelwald/tinyserve",
+        "demo": null
+      },
+      "where": "arcade",
+      "status": "published"
+    },
+    {
+      "slug": "hnswlite",
+      "name": "hnswlite",
+      "tagline": "HNSW approximate nearest-neighbour search from the paper, in header-only C++20 with AVX2 kernels and Python bindings.",
+      "stack": [
+        "C++20",
+        "AVX2",
+        "pybind11",
+        "Catch2"
+      ],
+      "year": 2026,
+      "role": "Solo",
+      "metric": {
+        "value": "≤0.003",
+        "label": "recall@10 gap to hnswlib at 84–97% of its single-thread QPS"
+      },
+      "highlights": [
+        "Flat level-0 adjacency with fixed stride, so the hot search path walks arrays rather than chasing pointers",
+        "Epoch-stamped visited set (O(1) reset per query) and the paper's diversity heuristic for neighbour selection",
+        "Versioned index file format that rejects corrupt or truncated files instead of reading garbage"
+      ],
+      "links": {
+        "code": "https://github.com/KaiGrindelwald/hnswlite",
+        "demo": null
+      },
+      "where": "arcade",
+      "status": "published"
+    },
+    {
+      "slug": "glassbox",
+      "name": "glassbox",
+      "tagline": "Interactive transformer interpretability workbench: logit lens, attention maps and causal activation patching with a UI.",
+      "stack": [
+        "PyTorch",
+        "FastAPI",
+        "React",
+        "HF Spaces"
+      ],
+      "year": 2026,
+      "role": "Solo",
+      "metric": {
+        "value": "3 views",
+        "label": "logit lens, attention, activation patching"
+      },
+      "highlights": [
+        "Hooks written directly on register_forward_hook, no TransformerLens, so the captured and replaced tensors are explicit",
+        "Patching replays prompt B with a chosen layer range and token span overwritten by prompt A's activations",
+        "CPU-only, so it deploys on a free Hugging Face Space"
+      ],
+      "links": {
+        "code": "https://github.com/KaiGrindelwald/glassbox",
+        "demo": null
+      },
+      "where": "arcade",
+      "status": "published"
+    },
+    {
+      "slug": "roadsaathi",
+      "name": "RoadSaathi",
+      "tagline": "Accessible city-signage reader and two-party interpreter for blind, deaf and speech-impaired users, in English, Hindi and Telugu.",
+      "stack": [
+        "Node 22",
+        "Capacitor",
+        "Tesseract.js",
+        "Bhashini"
+      ],
+      "year": 2026,
+      "role": "Team 31, Megathon 2026. [Your part]",
+      "metric": {
+        "value": "3 langs",
+        "label": "OCR, speech and translation in EN / HI / TE"
+      },
+      "highlights": [
+        "Photograph a sign: OCR, plain-language explanation, translation and voice follow-ups",
+        "Hindi to Telugu interpretation pivoted through English for two people who share no language",
+        "Per-model hourly call budgets, short-lived sessions and access codes; credentials never ship in the APK"
+      ],
+      "links": {
+        "code": "https://github.com/KaiGrindelwald/RoadSaathi",
+        "demo": "https://github.com/KaiGrindelwald/RoadSaathi/releases"
+      },
+      "demoLabel": "Android APK",
+      "where": "arcade",
+      "status": "published"
+    },
+    {
+      "slug": "polymer-property-prediction",
+      "name": "Polymer property prediction",
+      "tagline": "AISEHack 2026: predicting glass-transition temperature and band gap from polymer SMILES with a stacked GNN + gradient-boosting ensemble.",
+      "stack": [
+        "PyTorch",
+        "RDKit",
+        "D-MPNN",
+        "XGBoost",
+        "CatBoost"
+      ],
+      "year": 2026,
+      "role": "Solo",
+      "metric": {
+        "value": "0.904",
+        "label": "public leaderboard mean R² (Tg and band gap)"
+      },
+      "highlights": [
+        "D-MPNN graph branch conditioned on RDKit descriptors via FiLM, in multi-task and single-task variants",
+        "Four diverse legs stacked per target with non-negative least squares on Murcko-scaffold 5-fold CV, early stopping nested inside each training fold so out-of-fold scores stay unbiased",
+        "Error analysis: the worst 5% of molecules hold about half the squared error; Tg is capped by what SMILES can't encode"
+      ],
+      "links": {
+        "code": "https://github.com/KaiGrindelwald/AISEHack_2026_Round1",
+        "demo": null
+      },
+      "where": "lab",
+      "status": "published"
+    },
+    {
+      "slug": "crosslingual-concept-transfer",
+      "name": "Cross-lingual concept transfer",
+      "tagline": "Do concepts learned in English live in the same place for Hindi and Welsh? Layer-wise alignment, probe transfer and steering interventions in multilingual encoders.",
+      "stack": [
+        "PyTorch",
+        "XLM-R large",
+        "mBERT",
+        "HDF5"
+      ],
+      "year": 2026,
+      "role": "[Solo / team]",
+      "metric": {
+        "value": "2 models",
+        "label": "XLM-R large and mBERT, EN → HI + Welsh"
+      },
+      "highlights": [
+        "Cosine and linear-CKA alignment by layer on a parallel EN / HI / low-resource dataset",
+        "Probes trained on English and tested on Hindi and Welsh, with per-class F1 heatmaps by layer",
+        "Concept directions (mean difference, probe weights, PCA residual) injected as steering hooks and read out by the English probe, against random and shuffled-concept controls"
+      ],
+      "links": {
+        "code": "https://github.com/KaiGrindelwald/crosslingual-concept-transfer",
+        "demo": null
+      },
+      "where": "lab",
+      "status": "published"
+    },
+    {
+      "slug": "claude-rig",
+      "name": "claude-rig",
+      "tagline": "My Claude Code setup as an installable plugin marketplace: guardrail hooks, review and debug subagents, curated MCP servers and skills with evals.",
+      "stack": [
+        "Claude Code",
+        "MCP",
+        "Python",
+        "PowerShell"
+      ],
+      "year": 2026,
+      "role": "Solo",
+      "metric": {
+        "value": "5 hooks",
+        "label": "shell guard, file protection, auto-format, notify, repo context"
+      },
+      "highlights": [
+        "PreToolUse guards block force pushes, root deletes, pipe-to-shell and secret reads before they run; 44 tests drive the hooks exactly as Claude Code does",
+        "Four subagents (code reviewer, debugger, test writer, research scout) with scoped tools and models",
+        "One installer that backs up and merges an existing setup instead of overwriting it"
+      ],
+      "links": {
+        "code": "https://github.com/KaiGrindelwald/claude-rig",
+        "demo": null
+      },
+      "where": "arcade",
+      "status": "published"
+    }
+  ]
+}
