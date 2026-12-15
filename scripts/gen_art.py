@@ -1137,7 +1137,9 @@ if __name__ == "__main__":
     town = overworld()
     labimg = lab_interior(town)
     out = {"overworld": town.rle(), "lab": labimg.rle(), "sheet": sheet().rle(), "keys": KEYS, "palettes": PALETTES}
-    json.dump(out, open("/home/claude/art/scenes3.json", "w"))
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    json.dump(out, open(os.path.join(here, "scenes3.json"), "w"))
     for k in ("overworld", "lab", "sheet"):
         v = out[k]
         print(k, len(v), "chars", sum(len(r) // 2 for r in v.split("|")), "runs")
@@ -1148,4 +1150,4 @@ if __name__ == "__main__":
             P = PALETTES[pal]
             png = Image.new("RGB", (im.w, im.h))
             png.putdata([tuple(int(P[c][i:i + 2], 16) for i in (1, 3, 5)) for row in im.p for c in row])
-            png.resize((im.w * 3, im.h * 3), Image.NEAREST).save(f"/home/claude/art/v3_{name}_{pal}.png")
+            png.resize((im.w * 3, im.h * 3), Image.NEAREST).save(os.path.join(here, f"v3_{name}_{pal}.png"))

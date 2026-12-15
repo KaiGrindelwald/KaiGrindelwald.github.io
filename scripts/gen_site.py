@@ -10,7 +10,8 @@ import json
 import math
 import sys
 
-sys.path.insert(0, "/home/claude/site/app/scripts")
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_art as G  # noqa: E402
 
 G.char = lambda img, x, y, rows: img  # strip baked-in characters
@@ -364,25 +365,27 @@ def main(projects_path, out_path):
         out["scenes"][name] = {"w": img.w, "h": img.h, "rle": rle_keys(img.p), "cell": S.cell, "cw": S.cw, "ch": S.ch,
                                "solid": rle_bits(S.g), "zones": zones, "npcs": npcs, "spawn": spawn}
     json.dump(out, open(out_path, "w"), ensure_ascii=False, separators=(",", ":"))
-    # debug previews with collision overlay
-    from PIL import Image
-    P = G.PALETTES["day"]
-    for name, (img, S, zones, npcs, spawn) in scenes.items():
-        im = Image.new("RGB", (img.w, img.h))
-        im.putdata([tuple(int(P[c][i:i + 2], 16) for i in (1, 3, 5)) for row in img.p for c in row])
-        ov = im.copy().load()
-        px = im.load()
-        for cy in range(S.ch):
-            for cx in range(S.cw):
-                if S.g[cy][cx]:
-                    for y in range(cy * 8, min(img.h, cy * 8 + 8)):
-                        for x in range(cx * 8, min(img.w, cx * 8 + 8)):
-                            r, g, b = px[x, y]; px[x, y] = (min(255, r + 90), g // 2, b // 2)
-        from PIL import ImageDraw
-        d = ImageDraw.Draw(im)
-        for z in zones:
-            x0, y0, x1, y1 = z["rect"]; d.rectangle([x0, y0, x1 - 1, y1 - 1], outline=(0, 255, 255) if z["kind"] == "door" else (255, 255, 0))
-        im.resize((img.w * 2, img.h * 2), Image.NEAREST).save(f"/home/claude/site/dbg_{name}.png")
+    # Optional debug previews with the collision overlay: set KB_DEBUG_DIR to a folder to get them.
+    dbg = os.environ.get("KB_DEBUG_DIR")
+    if dbg:
+        from PIL import Image
+        P = G.PALETTES["day"]
+        for name, (img, S, zones, npcs, spawn) in scenes.items():
+            im = Image.new("RGB", (img.w, img.h))
+            im.putdata([tuple(int(P[c][i:i + 2], 16) for i in (1, 3, 5)) for row in img.p for c in row])
+            ov = im.copy().load()
+            px = im.load()
+            for cy in range(S.ch):
+                for cx in range(S.cw):
+                    if S.g[cy][cx]:
+                        for y in range(cy * 8, min(img.h, cy * 8 + 8)):
+                            for x in range(cx * 8, min(img.w, cx * 8 + 8)):
+                                r, g, b = px[x, y]; px[x, y] = (min(255, r + 90), g // 2, b // 2)
+            from PIL import ImageDraw
+            d = ImageDraw.Draw(im)
+            for z in zones:
+                x0, y0, x1, y1 = z["rect"]; d.rectangle([x0, y0, x1 - 1, y1 - 1], outline=(0, 255, 255) if z["kind"] == "door" else (255, 255, 0))
+            im.resize((img.w * 2, img.h * 2), Image.NEAREST).save(os.path.join(dbg, f"dbg_{name}.png"))
     print("ok", {k: (v[0].w, v[0].h, len(v[2])) for k, v in scenes.items()})
 
 
