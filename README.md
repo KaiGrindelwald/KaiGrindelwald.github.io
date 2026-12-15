@@ -1,6 +1,6 @@
 # Clock Gate Bay
 
-Agyeya's portfolio as a walkable pixel-art beach town, with a plain portfolio view one keypress (Esc) away.
+My portfolio as a walkable pixel-art beach town, with a plain portfolio view one keypress (Esc) away.
 
 ## Run
 
