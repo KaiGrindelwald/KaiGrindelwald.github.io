@@ -162,9 +162,9 @@
         "label": "public leaderboard mean R² (Tg and band gap)"
       },
       "highlights": [
-        "D-MPNN graph branch conditioned on RDKit descriptors via FiLM, in multi-task and single-task variants",
-        "Four diverse legs stacked per target with non-negative least squares on Murcko-scaffold 5-fold CV, early stopping nested inside each training fold so out-of-fold scores stay unbiased",
-        "Error analysis: the worst 5% of molecules hold about half the squared error; Tg is capped by what SMILES can't encode"
+        "D-MPNN graph branch conditioned on RDKit descriptors via FiLM, in multi-task and single-task variants, stacked with XGBoost and CatBoost by non-negative least squares",
+        "Murcko-scaffold 5-fold CV with early stopping nested inside each training fold: 0.888 cross-fitted stack R². Fixing the old held-out-fold stopping cut the GNNs' share of the stack from 0.60 to 0.50 (Tg) and 0.59 to 0.42 (band gap)",
+        "Error analysis on out-of-fold predictions: the worst 5% of polymers hold about half the squared error (49% for Tg, 44% for band gap)"
       ],
       "links": {
         "code": "https://github.com/KaiGrindelwald/AISEHack_2026_Round1",
@@ -186,13 +186,13 @@
       "year": 2026,
       "role": "[Solo / team]",
       "metric": {
-        "value": "2 models",
-        "label": "XLM-R large and mBERT, EN → HI + Welsh"
+        "value": "0.74",
+        "label": "English probe macro-F1 on 6 moral-foundation classes (chance 0.17)"
       },
       "highlights": [
-        "Cosine and linear-CKA alignment by layer on a parallel EN / HI / low-resource dataset",
-        "Probes trained on English and tested on Hindi and Welsh, with per-class F1 heatmaps by layer",
-        "Concept directions (mean difference, probe weights, PCA residual) injected as steering hooks and read out by the English probe, against random and shuffled-concept controls"
+        "English probes transfer weakly: at the layer chosen on English, 0.25–0.28 macro-F1 on Hindi and near chance (0.17–0.21) on Welsh, across XLM-R large and mBERT",
+        "Linear CKA between languages peaks in the first layers (EN–HI 0.60) and falls with depth while English decodability rises; raw cosine is anisotropic (≥0.94 at every layer)",
+        "The English care/harm direction steers Hindi inputs past both random and shuffled-concept controls at 19 of 24 layers, but layer-wise alignment does not predict where (r = 0.31, p = 0.14)"
       ],
       "links": {
         "code": "https://github.com/KaiGrindelwald/crosslingual-concept-transfer",
