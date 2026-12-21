@@ -114,6 +114,16 @@ class Img:
     def __init__(s, w, h, fill="g1"):
         s.w, s.h = w, h
         s.p = [[fill] * w for _ in range(h)]
+        # Collision footprints and door anchors are recorded by the same code that draws each object,
+        # so art and collision can't drift apart. gen_site.py turns them into a 1 px mask and zones.
+        s.feet = []    # (x0, y0, x1, y1, v): v=1 solid, v=0 force walkable
+        s.doors = {}   # id -> (x0, y0, x1, y1) trigger rect in front of the door
+
+    def foot(s, x0, y0, x1, y1, v=1):
+        s.feet.append((int(x0), int(y0), int(x1), int(y1), v))
+
+    def door_at(s, id_, x0, y0, x1, y1):
+        s.doors[id_] = (int(x0), int(y0), int(x1), int(y1))
 
     def px(s, x, y, c):
         if c and 0 <= x < s.w and 0 <= y < s.h:
@@ -320,6 +330,7 @@ def tree(img, x, y, size=1.0):
     # shadow
     img.ell(cx + 2, y + 27, 8 * size, 3, "sh")
     # trunk
+    img.foot(x + 5, y + 20, x + 11, y + 26)
     img.rect(x + 6, y + 18, 4, 8, "tr0"); img.rect(x + 7, y + 18, 2, 7, "tr1")
     img.hl(x + 5, y + 25, 6, "tr0")
     # canopy outline then fills
@@ -351,6 +362,7 @@ def flowers(img, x, y, c):
 
 
 def flower_bed(img, x, y, w, colors=("rd", "fy", "pk", "fb")):
+    img.foot(x, y + 2, x + w, y + 10)
     img.rect(x, y, w, 10, "wd1"); img.box(x, y, w, 10, "ol"); img.rect(x + 1, y + 1, w - 2, 7, "wd0")
     for i in range(1, w - 2, 3):
         c = colors[(i // 3) % len(colors)]
@@ -360,6 +372,7 @@ def flower_bed(img, x, y, w, colors=("rd", "fy", "pk", "fb")):
 
 
 def lamp(img, x, y):
+    img.foot(x, y + 17, x + 4, y + 22)
     img.ell(x + 2, y + 21, 3, 1.5, "shp")
     img.rect(x + 1, y + 6, 2, 15, "m0"); img.vl(x + 1, y + 6, 15, "m1")
     img.rect(x, y + 20, 4, 2, "m0")
@@ -368,12 +381,14 @@ def lamp(img, x, y):
 
 
 def bench(img, x, y):
+    img.foot(x, y + 2, x + 16, y + 10)
     img.rect(x, y, 16, 3, "wd2"); img.box(x, y, 16, 3, "ol"); img.hl(x + 1, y + 1, 14, "wd3")
     img.rect(x, y + 4, 16, 3, "wd1"); img.box(x, y + 4, 16, 3, "ol")
     img.vl(x + 2, y + 7, 3, "ol"); img.vl(x + 13, y + 7, 3, "ol")
 
 
 def signpost(img, x, y):
+    img.foot(x + 1, y + 7, x + 14, y + 16)
     img.ell(x + 7, y + 15, 6, 1.5, "sh")
     img.rect(x + 6, y + 8, 3, 7, "wd1"); img.vl(x + 6, y + 8, 7, "ol"); img.vl(x + 8, y + 8, 7, "ol")
     img.rect(x, y, 15, 9, "wd2"); img.box(x, y, 15, 9, "ol"); img.hl(x + 1, y + 1, 13, "wd3")
@@ -391,6 +406,7 @@ def fence(img, x, y, n, horizontal=True):
 
 
 def mailbox(img, x, y):
+    img.foot(x, y + 7, x + 8, y + 14)
     img.rect(x + 3, y + 6, 2, 8, "wd1")
     img.rect(x, y, 8, 7, "rd"); img.box(x, y, 8, 7, "ol"); img.hl(x + 1, y + 1, 6, "r3"); img.vl(x + 7, y + 2, 4, "fy")
 
@@ -452,6 +468,8 @@ def door(img, x, y, w=10, h=13, c=("wd0", "wd1", "wd2")):
 
 def house_home(img, x, y):
     W, H = 80, 64
+    img.foot(x - 3, y - 2, x + W + 3, y + H - 2)
+    img.door_at("home", x + 30, y + H - 4, x + 50, y + H + 6)
     drop_shadow(img, x + W, y + 22, 5, H - 20); drop_shadow(img, x + 3, y + H, W, 4)
     # chimney
     img.rect(x + 56, y - 4, 9, 14, "r1"); img.box(x + 56, y - 4, 9, 14, "ol"); img.hl(x + 57, y - 3, 7, "s3"); img.hl(x + 56, y - 5, 9, "ol")
@@ -472,6 +490,8 @@ def house_home(img, x, y):
 
 def lab(img, x, y):
     W, H = 96, 76
+    img.foot(x - 2, y - 6, x + W + 2, y + H)
+    img.door_at("lab", x + 36, y + H - 2, x + 60, y + H + 8)
     drop_shadow(img, x + W, y + 18, 6, H - 16); drop_shadow(img, x + 3, y + H, W, 5)
     # flat roof slab with rooftop units
     img.rect(x - 2, y + 6, W + 4, 18, "l2")
@@ -523,6 +543,8 @@ def clock_gate(img, cx, y):
     """Original four-minaret clock gate (echoes Charminar, not a copy)."""
     bw, bh = 52, 62
     x = cx - bw // 2
+    img.foot(cx - 36, y - 20, cx + 38, y + bh)
+    img.door_at("gate", cx - 12, y + bh - 2, cx + 12, y + bh + 8)
     drop_shadow(img, x + bw + 6, y + 20, 5, bh - 18); drop_shadow(img, x, y + bh, bw + 10, 5)
     # body (sandstone = wall ramp with warmer tone)
     img.rect(x, y + 14, bw, bh - 14, "c2")
@@ -569,6 +591,8 @@ def clock_gate(img, cx, y):
 
 def gallery(img, x, y):
     W, H = 96, 72
+    img.foot(x - 4, y - 6, x + W + 4, y + H)
+    img.door_at("gallery", x + 38, y + H - 2, x + 58, y + H + 8)
     drop_shadow(img, x + W, y + 22, 6, H - 20); drop_shadow(img, x + 3, y + H, W, 5)
     # roof (orange tiles) with pediment front
     roof_gabled(img, x - 3, y + 6, W + 6, 22, ("o0", "o1", "o2", "o3"))
@@ -605,6 +629,8 @@ def gallery(img, x, y):
 
 def arcade(img, x, y):
     W, H = 96, 62
+    img.foot(x - 4, y - 8, x + W + 4, y + H - 2)
+    img.door_at("arcade", x + 38, y + H - 4, x + 58, y + H + 6)
     drop_shadow(img, x + W, y + 18, 6, H - 16); drop_shadow(img, x + 3, y + H, W, 5)
     roof_gabled(img, x - 3, y + 4, W + 6, 20, ("v0", "v1", "v2", "v3"))
     # marquee board with chase lights
@@ -636,6 +662,9 @@ def arcade(img, x, y):
 def radio(img, x, y):
     # tall lattice tower (red/white) with a small studio hut at the base
     tx, top, base = x + 26, y - 4, y + 72
+    img.foot(tx - 8, y + 26, tx + 12, y + 44)          # tower legs (v1 let you walk through them)
+    img.foot(x - 4, y + 40, x + 56, y + 82)            # studio hut
+    img.door_at("radio", x + 28, y + 80, x + 46, y + 90)
     drop_shadow(img, tx + 6, top + 20, 4, base - top - 22)
     for yy in range(top, base):
         spread = (yy - top) // 7
@@ -669,6 +698,7 @@ def radio(img, x, y):
 
 
 def fountain(img, cx, cy):
+    img.foot(cx - 20, cy - 10, cx + 21, cy + 12)
     img.ell(cx, cy + 2, 20, 10, "ol"); img.ell(cx, cy + 2, 19, 9, "s2"); img.ell(cx, cy + 1, 16, 7, "s3")
     img.ell(cx, cy + 2, 15, 6, "w1"); img.ell(cx - 2, cy + 1, 10, 3.5, "w2")
     for (dx, dy) in ((-8, 2), (6, 3), (-2, 4), (10, 0)):
@@ -681,6 +711,12 @@ def fountain(img, cx, cy):
 
 def pond(img, x, y, w, h):
     cx, cy = x + w / 2, y + h / 2
+    # ellipse footprint, one row at a time, so you can walk right up to the bank
+    for yy in range(y, y + h):
+        t = (yy + 0.5 - cy) / (h / 2)
+        if abs(t) < 1:
+            half = (w / 2) * math.sqrt(1 - t * t)
+            img.foot(cx - half, yy, cx + half + 1, yy + 1)
     img.ell(cx, cy, w / 2 + 1, h / 2 + 1, "ol"); img.ell(cx, cy, w / 2, h / 2, "w1")
     img.ell(cx, cy + 1, w / 2 - 2, h / 2 - 2, "w1"); img.ell(cx - 2, cy - 2, w / 2 - 5, h / 2 - 5, "w2")
     for k, (dx, dy) in enumerate(((-10, -4), (4, -6), (8, 3), (-4, 5), (-14, 1), (12, -1))):
@@ -743,6 +779,7 @@ def boardwalk(img, x, y, w, h):
 
 
 def pier(img, x, y, w, h):
+    img.foot(x + 1, y, x + w - 1, y + h, 0)            # deck is walkable over the water
     # posts under the deck, visible in water
     for py in range(y + 6, y + h, 10):
         img.rect(x - 1, py, 2, 5, "wd0"); img.rect(x + w - 1, py, 2, 5, "wd0")
@@ -758,6 +795,7 @@ def pier(img, x, y, w, h):
 def lighthouse(img, cx, base):
     H = 52
     top = base - H
+    img.foot(cx - 9, top + 4, cx + 10, base)
     img.ell(cx + 3, base + 1, 11, 3, "sea0")
     for yy in range(top + 10, base):
         t = (yy - top - 10) / (H - 10)
@@ -776,6 +814,7 @@ def lighthouse(img, cx, base):
 
 def palm(img, x, base, lean=1, h=30):
     """Leaning segmented trunk + 7 fronds + coconuts. (x, base) = trunk foot."""
+    img.foot(x - 3, base - 5, x + 4, base + 1)
     img.ell(x + lean * 10, base + 1, 9, 2.5, "shp" if img.get(x, base) in ("sd1", "sd2", "sd3") else "sh")
     pts = []
     for i in range(h):
@@ -808,6 +847,7 @@ def palm(img, x, base, lean=1, h=30):
 
 
 def umbrella(img, cx, y):
+    img.foot(cx - 2, y + 15, cx + 3, y + 22)
     img.ell(cx + 4, y + 22, 11, 3, "sd0")
     img.vl(cx, y + 6, 16, "ol"); img.vl(cx + 1, y + 6, 16, "wd3")
     for j in range(8):
@@ -827,6 +867,7 @@ def towel(img, x, y, c1="b2", c2="wh"):
 
 
 def sandcastle(img, x, y):
+    img.foot(x, y + 4, x + 18, y + 14)
     img.rect(x, y + 6, 18, 8, "sd1"); img.box(x, y + 6, 18, 8, "ol"); img.hl(x + 1, y + 7, 16, "sd3")
     for tx in (x + 1, x + 12):
         img.rect(tx, y, 5, 8, "sd1"); img.box(tx, y, 5, 8, "ol"); img.px(tx + 1, y + 1, "sd3")
@@ -842,6 +883,7 @@ def shell(img, x, y):
 
 
 def surfboard(img, x, y, c="b2"):
+    img.foot(x - 1, y + 2, x + 7, y + 19)
     img.ell(x + 3, y + 9, 3.5, 10, "ol"); img.ell(x + 3, y + 9, 2.6, 9, c); img.vl(x + 3, y + 1, 16, "wh")
 
 

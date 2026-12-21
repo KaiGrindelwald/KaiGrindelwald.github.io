@@ -1,6 +1,7 @@
 import { projects, site, esc, fmt, projectBySlug } from '../content';
 import { projectCard, projectDetail } from '../ui/project';
 import { showModal } from '../ui/modal';
+import { jukeboxHtml, bindJukebox, hasStation, stationOn, onStation } from '../audio/music';
 
 const JUKEBOX = `<svg viewBox="0 0 16 22" width="64" height="88" shape-rendering="crispEdges" role="img" aria-label="Pixel jukebox">
   <rect x="4" y="0" width="8" height="1" fill="#2b2236"/><rect x="2" y="1" width="12" height="21" fill="#2b2236"/>
@@ -50,9 +51,9 @@ export function renderPlain(root: HTMLElement, opts: { canPlay: boolean; onPlay:
       <section><h2>Art and visualisations</h2><div class="arts">${art}</div></section>
       <section class="two">
         <div><h2>Experience</h2><ul class="exp">${site.experience.map((e: string) => `<li>${fmt(e)}</li>`).join('')}</ul></div>
-        <div><h2>Music</h2><p class="sub">${fmt(site.music.note)}</p>
-          <div class="jukebox"><div class="jb">${JUKEBOX}<div class="notes"></div></div>
-          <button class="btn solid" type="button" data-music>Play</button></div></div>
+        <div><h2>Music</h2>
+          <div class="jukebox"><div class="jb">${JUKEBOX}<div class="notes"></div></div></div>
+          <div class="music">${jukeboxHtml()}</div></div>
       </section>
       <footer>This page and the town share one content file, so they never drift.${opts.canPlay ? ' Press ▶ or Enter to go back into the game.' : ''}</footer>
     </main></div>`;
@@ -72,15 +73,15 @@ export function renderPlain(root: HTMLElement, opts: { canPlay: boolean; onPlay:
     const s = (e.target as HTMLElement).closest<HTMLElement>('[data-open]')?.dataset.open;
     if (s) openProject(s);
   });
-  let playing = false;
-  const mb = root.querySelector('[data-music]') as HTMLButtonElement;
-  mb.addEventListener('click', () => {
-    playing = !playing;
-    mb.textContent = playing ? 'Pause' : 'Play';
-    root.querySelector('.jb-glow')!.setAttribute('fill', playing ? '#ff5fa2' : '#523493');
-    root.querySelector('.jb-band')!.setAttribute('fill', playing ? '#ffd84a' : '#7a4a30');
-    root.querySelector('.notes')!.innerHTML = playing ? NOTE(-20, 0, '--note1') + NOTE(18, 0.9, '--note2') + NOTE(4, 1.7, '--note1') : '';
-  });
+  const music = root.querySelector('.music') as HTMLElement;
+  music.querySelector('.d-head')?.remove();
+  bindJukebox(music);
+  const glow = (on: boolean) => {
+    root.querySelector('.jb-glow')!.setAttribute('fill', on ? '#ff5fa2' : '#523493');
+    root.querySelector('.jb-band')!.setAttribute('fill', on ? '#ffd84a' : '#7a4a30');
+    root.querySelector('.notes')!.innerHTML = on ? NOTE(-20, 0, '--note1') + NOTE(18, 0.9, '--note2') + NOTE(4, 1.7, '--note1') : '';
+  };
+  if (hasStation()) { onStation(glow); glow(stationOn()); }
   const onKey = (e: KeyboardEvent) => {
     if (!root.hidden && opts.canPlay && e.key === 'Enter' && document.activeElement === document.body) opts.onPlay();
   };

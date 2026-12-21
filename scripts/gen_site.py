@@ -53,71 +53,79 @@ def rle_bits(grid):
 
 
 class Solid:
-    def __init__(s, w, h, cell=8):
-        s.cell, s.cw, s.ch = cell, math.ceil(w / cell), math.ceil(h / cell)
-        s.g = [[0] * s.cw for _ in range(s.ch)]
+    """1 px collision mask. v1 used an 8 px grid, which put invisible walls up to 7 px away from the art."""
+
+    def __init__(s, w, h, cell=1):
+        s.cell, s.cw, s.ch = cell, w, h
+        s.g = [[0] * w for _ in range(h)]
 
     def rect(s, x0, y0, x1, y1, v=1):
-        c = s.cell
-        for cy in range(max(0, y0 // c), min(s.ch, (y1 - 1) // c + 1)):
-            for cx in range(max(0, x0 // c), min(s.cw, (x1 - 1) // c + 1)):
-                s.g[cy][cx] = v
+        for y in range(max(0, int(y0)), min(s.ch, int(y1))):
+            row = s.g[y]
+            for x in range(max(0, int(x0)), min(s.cw, int(x1))):
+                row[x] = v
 
-    def from_keys(s, img, prefixes, frac=0.5):
-        c = s.cell
-        for cy in range(s.ch):
-            for cx in range(s.cw):
-                n = hit = 0
-                for y in range(cy * c, min(img.h, cy * c + c)):
-                    for x in range(cx * c, min(img.w, cx * c + c)):
-                        n += 1
-                        k = img.p[y][x]
-                        if any(k.startswith(p) for p in prefixes):
-                            hit += 1
-                if n and hit / n >= frac:
-                    s.g[cy][cx] = 1
+    def from_keys(s, img, keys):
+        for y in range(s.ch):
+            row, src = s.g[y], img.p[y]
+            for x in range(s.cw):
+                if src[x] in keys:
+                    row[x] = 1
+
+    def apply_feet(s, img):
+        # walkable carve-outs first (pier over water), then solids, so a solid on a carve-out still blocks
+        for (x0, y0, x1, y1, v) in img.feet:
+            if v == 0:
+                s.rect(x0, y0, x1, y1, 0)
+        for (x0, y0, x1, y1, v) in img.feet:
+            if v == 1:
+                s.rect(x0, y0, x1, y1, 1)
+
+    def apply_override(s, name):
+        """Optional hand-painted layer: art/collision/<scene>.png, same size as the scene.
+        Magenta (255,0,255) = solid, cyan (0,255,255) = walkable, anything else = keep generated."""
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art", "collision", f"{name}.png")
+        if not os.path.exists(path):
+            return False
+        from PIL import Image
+        im = Image.open(path).convert("RGB")
+        assert im.size == (s.cw, s.ch), f"{path} is {im.size}, scene is {(s.cw, s.ch)}"
+        px = im.load()
+        for y in range(s.ch):
+            for x in range(s.cw):
+                c = px[x, y]
+                if c == (255, 0, 255):
+                    s.g[y][x] = 1
+                elif c == (0, 255, 255):
+                    s.g[y][x] = 0
+        return True
 
 
-# ---------------------------------------------------------------- town
+WATER = {f"sea{i}" for i in range(4)} | {f"sh{i}" for i in range(4)}
+DOOR_INFO = {
+    "lab": ("lab", "LAB", "Research + world-model demo"),
+    "gate": ("panel:about", "CLOCK GATE", "About + timeline"),
+    "gallery": ("gallery", "GALLERY", "Art + visualisations"),
+    "home": ("home", "HOME", "Resume PC + contact"),
+    "arcade": ("arcade", "ARCADE", "Playable project demos"),
+    "radio": ("radio", "RADIO", "Music"),
+}
+
+
 def town():
     img = G.overworld()
     W, H = img.w, img.h
     S = Solid(W, H)
-    S.from_keys(img, ("sea", "sh0", "sh1", "sh2", "sh3", "fm", "w0", "w1", "w2", "w3", "rp"), frac=0.4)
+    S.from_keys(img, WATER)
     S.rect(0, 0, W, 30)                       # jungle canopy
     S.rect(0, 0, 12, 300); S.rect(W - 12, 0, W, 300)
     S.rect(0, 0, 4, H); S.rect(W - 4, 0, W, H)
-    S.rect(28, 28, 128, 110)                  # lab
-    S.rect(188, 20, 262, 102)                 # clock gate
-    S.rect(318, 28, 422, 106)                 # gallery
-    S.rect(28, 212, 116, 276)                 # home
-    S.rect(252, 210, 356, 278)                # arcade
-    S.rect(368, 236, 428, 278)                # radio hut
-    S.rect(124, 234, 184, 262)                # pond
-    S.rect(204, 136, 244, 158)                # fountain
-    for lx, ly in ((166, 116), (278, 116), (166, 150), (278, 150)):
-        S.rect(lx, ly + 12, lx + 4, ly + 22)
-    S.rect(178, 160, 194, 170); S.rect(254, 160, 270, 170)
-    S.rect(172, 114, 204, 124); S.rect(244, 114, 276, 124)
-    for px, py in ((6, 150), (6, 210), (440, 160), (440, 236), (150, 118), (298, 118), (40, 338), (150, 344), (300, 340), (412, 336)):
-        S.rect(px - 3, py - 6, px + 5, py + 1)
-    S.rect(102, 262, 110, 276)                # mailbox
-    S.rect(108, 150, 123, 166)                # signpost
-    S.rect(168, 318, 186, 332)                # sandcastle
-    S.rect(266, 300, 286, 318)                # surfboards
-    S.rect(212, 338, 236, 394)                # lighthouse
-    S.rect(88, 312, 96, 330); S.rect(348, 310, 356, 328)  # umbrella poles
-    # pier deck is walkable even over water
-    S.rect(212, 298, 236, 338, 0); S.rect(198, 372, 212, 394, 0); S.rect(236, 372, 250, 394, 0)
+    S.apply_feet(img)                         # buildings, props, pier deck: recorded by gen_art as it draws
 
-    zones = [
-        # doors: walk into them (kind=door). to=interior name or panel id
-        {"id": "lab", "kind": "door", "rect": [66, 108, 90, 118], "to": "lab", "label": "LAB", "sub": "Research + world-model demo"},
-        {"id": "gate", "kind": "door", "rect": [212, 100, 236, 110], "to": "panel:about", "label": "CLOCK GATE", "sub": "About + timeline"},
-        {"id": "gallery", "kind": "door", "rect": [360, 104, 380, 114], "to": "gallery", "label": "GALLERY", "sub": "Art + visualisations"},
-        {"id": "home", "kind": "door", "rect": [62, 274, 82, 284], "to": "home", "label": "HOME", "sub": "Resume PC + contact"},
-        {"id": "arcade", "kind": "door", "rect": [294, 276, 314, 286], "to": "arcade", "label": "ARCADE", "sub": "Playable project demos"},
-        {"id": "radio", "kind": "door", "rect": [400, 276, 418, 286], "to": "radio", "label": "RADIO", "sub": "Music"},
+    zones = []
+    for id_, (to, label, sub) in DOOR_INFO.items():
+        zones.append({"id": id_, "kind": "door", "rect": list(img.doors[id_]), "to": to, "label": label, "sub": sub})
+    zones += [
         {"id": "lighthouse", "kind": "talk", "rect": [210, 330, 238, 342], "to": "panel:now", "label": "LIGHTHOUSE", "sub": "Now: what I'm working on"},
         {"id": "pond", "kind": "talk", "rect": [120, 228, 188, 266], "to": "snake", "label": "POND", "sub": "Replay the snake intro"},
         {"id": "bottle", "kind": "talk", "rect": [384, 340, 400, 354], "to": "panel:bottle", "label": "BEACH", "sub": "Easter eggs wash up here"},
@@ -131,7 +139,6 @@ def town():
     return img, S, zones, npcs, {"x": 224, "y": 236, "dir": "up"}
 
 
-# ---------------------------------------------------------------- interiors
 def frame_walls(img, top, wall_ramp, trim):
     img.rect(0, 0, img.w, top, wall_ramp[1])
     for x in range(0, img.w, 8):
@@ -158,7 +165,8 @@ EXIT_ZONE = {"id": "exit", "kind": "door", "rect": [108, 154, 132, 160], "to": "
 def lab_scene(town_img):
     img = G.lab_interior(town_img)
     S = base_interior_solid(img, 50)
-    S.rect(78, 0, 162, 86)       # CRT + plinth
+    S.rect(78, 0, 162, 62)       # CRT screen
+    S.rect(86, 62, 154, 96)      # plinth (v1 blocked 78-162 down to the desks, sealing off the whiteboards and shelves)
     S.rect(12, 78, 72, 100); S.rect(170, 78, 230, 100)   # desks
     S.rect(0, 0, 20, 52); S.rect(220, 0, 240, 52)        # shelves
     S.rect(4, 104, 18, 134); S.rect(222, 104, 238, 134)  # plants
@@ -346,7 +354,89 @@ def sprites():
     out = {}
     for name, dirs in (("hero", hero), ("guide", guide), ("kid", kid)):
         out[name] = {"w": 16, "h": 20, "frames": {d: [rle_keys(f) for f in walk_frames(g)] for d, g in dirs.items()}}
+    for name, (frames, cmap) in PROPS.items():
+        grids = [prop_grid(f, cmap) for f in frames]
+        out[name] = {"w": len(grids[0][0]), "h": len(grids[0]), "frames": {"down": [rle_keys(g) for g in grids]}}
     return out
+
+
+def prop_grid(rows, cmap):
+    return [[cmap.get(ch, TRANSP) for ch in row] for row in rows]
+
+
+# Easter-egg props. Original stand-ins in the town palette; replace with your own sprites any time.
+_HEX_A = [
+    "....oooo....",
+    "...oLLlbo...",
+    "..oLWllbbo..",
+    ".oLWlllbbbo.",
+    ".oLllllbbbo.",
+    ".oLllllbbbo.",
+    ".oLllllbbbo.",
+    ".oLllllbbbo.",
+    "..oLlllbbo..",
+    "...oLlbbo...",
+    "....oooo....",
+    "...ssssss...",
+]
+_HEX_B = [r.replace("W", "l").replace("L", "W") if i in (2, 3, 4) else r for i, r in enumerate(_HEX_A)]
+_PHONE_A = [
+    "..oooooooooo..",
+    ".orrrrrrrrrro.",
+    "orrRoooooRrrro",
+    "oRRo......oRRo",
+    ".oo.oooooo.oo.",
+    "...orrrrrro...",
+    "..orrowworro..",
+    "..orwwkwwwro..",
+    "..orrowworro..",
+    "..orrrrrrrro..",
+    "...oooooooo...",
+    "...ssssssss...",
+]
+_PHONE_B = ["." + r[:-1] if i < 4 else r for i, r in enumerate(_PHONE_A)]  # handset jumps on the ring
+_DUCK = [
+    "...ooo....",
+    "..oyyyo...",
+    "..oykyoo..",
+    "..oyyyobbo",
+    "o.oyyyoooo",
+    "oyoyyyyyo.",
+    "oyyyyyyyo.",
+    ".oyyyyyo..",
+    "..ooooo...",
+]
+_FLOPPY = [
+    "oooooooooo",
+    "oddWWWWddo",
+    "oddWkkWddo",
+    "oddWWWWddo",
+    "oddddddddo",
+    "odwwwwwwdo",
+    "odwkkkkwdo",
+    "odwwwwwwdo",
+    "odwwwwwwdo",
+    "oooooooooo",
+]
+_TAG = [
+    "..oooo....oo....oo....",
+    ".oppppo..occo..occo...",
+    "oppoopo..occco.occo...",
+    "oppoopo..occcocco.....",
+    "oppppppo.occ.occco....",
+    "oppoopo..occ..occo....",
+    "oppoopo..occ...cco.ppo",
+    "ooo.ooo..ooo...ooo.oo.",
+    "......................",
+    "pppppppppcccccccccc...",
+]
+PROPS = {
+    "hexcrystal": ([_HEX_A, _HEX_B], {"o": "ol", "L": "l3", "l": "cy", "b": "b2", "W": "wh", "s": "sh"}),
+    "phone": ([_PHONE_A, _PHONE_B], {"o": "ol", "r": "rd", "R": "r3", "w": "wh", "k": "ol", "s": "sh"}),
+    "duck": ([_DUCK], {"o": "ol", "y": "fy", "k": "ol", "b": "o2"}),
+    "floppy": ([_FLOPPY], {"o": "ol", "d": "b1", "W": "s2", "w": "wh", "k": "ol"}),
+    "tag": ([_TAG], {"o": "ol", "p": "pk", "c": "cy"}),
+}
 
 
 def main(projects_path, out_path):
@@ -362,6 +452,8 @@ def main(projects_path, out_path):
            "palettes": {k: {**v, TRANSP: "#00000000"} for k, v in G.PALETTES.items()},
            "scenes": {}, "sprites": sprites()}
     for name, (img, S, zones, npcs, spawn) in scenes.items():
+        if S.apply_override(name):
+            print(f"collision override applied: art/collision/{name}.png")
         out["scenes"][name] = {"w": img.w, "h": img.h, "rle": rle_keys(img.p), "cell": S.cell, "cw": S.cw, "ch": S.ch,
                                "solid": rle_bits(S.g), "zones": zones, "npcs": npcs, "spawn": spawn}
     json.dump(out, open(out_path, "w"), ensure_ascii=False, separators=(",", ":"))
@@ -375,12 +467,10 @@ def main(projects_path, out_path):
             im.putdata([tuple(int(P[c][i:i + 2], 16) for i in (1, 3, 5)) for row in img.p for c in row])
             ov = im.copy().load()
             px = im.load()
-            for cy in range(S.ch):
-                for cx in range(S.cw):
-                    if S.g[cy][cx]:
-                        for y in range(cy * 8, min(img.h, cy * 8 + 8)):
-                            for x in range(cx * 8, min(img.w, cx * 8 + 8)):
-                                r, g, b = px[x, y]; px[x, y] = (min(255, r + 90), g // 2, b // 2)
+            for y in range(S.ch):
+                for x in range(S.cw):
+                    if S.g[y][x]:
+                        r, g, b = px[x, y]; px[x, y] = (min(255, r + 90), g // 2, b // 2)
             from PIL import ImageDraw
             d = ImageDraw.Draw(im)
             for z in zones:

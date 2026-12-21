@@ -24,6 +24,7 @@ function loadGame(): Promise<Game> {
           coldCleanup = runColdOpen(coldEl, { snakeOnly: true, onDone: () => { coldCleanup = null; game!.start(); }, onRecruiter: () => (location.hash = '#/plain') });
         },
       });
+      if (/[?&](debug|kbtest)\b/.test(location.search)) (window as any).__kb = game; // for tests and poking around
       return game;
     });
   }

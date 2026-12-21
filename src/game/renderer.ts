@@ -93,6 +93,15 @@ export class Renderer {
     return { tex, w, h };
   }
 
+  /** Replace a texture's pixels in place (same size); used by the world-model dream every frame. */
+  update(t: Tex, data: Uint8Array) {
+    const gl = this.gl;
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, t.tex);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, t.w, t.h, gl.RED_INTEGER, gl.UNSIGNED_BYTE, data);
+  }
+
   setPalette(keys: string[], colors: Record<string, string>) {
     const d = this.palData;
     keys.forEach((k, i) => {

@@ -8,35 +8,133 @@
     "linkedin": "https://www.linkedin.com/in/agyeya-negi-3654a13bb/"
   },
   "about": "Final-year B.Tech (Honours) CSE at IIIT Hyderabad and an ML researcher at PreCog, working on world models and multimodal evaluation. Previously collaborated with Microsoft Research India on open world models and bias. I like building things end to end: models, the systems that serve them, and the interfaces people use to poke at them.",
-  "now": "Finishing a world-models paper at PreCog, polishing the projects in the Arcade, and building this town. [Edit me]",
+  "now": "Finishing a world-models paper at PreCog, polishing the projects in the Arcade, and building this town.",
   "research": [
-    { "title": "Cross-lingual functional similarity [full paper title]", "venue": "EMNLP 2025", "links": { "paper": "https://arxiv.org/abs/2509.04032", "code": null } },
-    { "title": "C³PO: a multimodal benchmark for cross-modal composition and counterfactual performance", "venue": "[VENUE / STATUS]", "links": { "paper": "https://arxiv.org/abs/2608.05381" } },
-    { "title": "World models at PreCog [one-line summary once public]", "venue": "in progress", "links": { "demo": "#/game/lab" } }
+    {
+      "title": "What if I ask in alia lingua? Measuring Functional Similarity Across Languages",
+      "venue": "MRL Workshop, EMNLP 2025",
+      "links": {
+        "paper": "https://arxiv.org/abs/2509.04032"
+      }
+    },
+    {
+      "title": "C³PO: Evaluating Cross-Modal Composition and Counterfactual Performance in Omnimodal Models",
+      "venue": "arXiv preprint, 2026",
+      "links": {
+        "paper": "https://arxiv.org/abs/2608.05381"
+      }
+    },
+    {
+      "title": "World models at PreCog",
+      "venue": "in progress · a small one dreams in the Lab",
+      "links": {
+        "demo": "#/game/lab"
+      }
+    }
   ],
   "experience": [
     "ML researcher, PreCog Lab, IIIT Hyderabad",
     "Research collaboration, Microsoft Research India (open world models, bias)",
     "Teaching Assistant, Introduction to Neuroeconomics, Monsoon 2026",
-    "Teaching Assistant, Design and Analysis of Software Systems, Monsoon 2026"
+    "Teaching Assistant, Design and Analysis of Software Systems, Spring 2026"
   ],
   "art": [
-    { "title": "Artwork 1", "src": null, "caption": "[title, year, medium]" },
-    { "title": "Artwork 2", "src": null, "caption": "" },
-    { "title": "Visualisation 1", "src": null, "caption": "" },
-    { "title": "Visualisation 2", "src": null, "caption": "" },
-    { "title": "Artwork 3", "src": null, "caption": "" },
-    { "title": "Artwork 4", "src": null, "caption": "" }
+    {
+      "title": "Artwork 1",
+      "src": null,
+      "caption": "[title, year, medium]"
+    },
+    {
+      "title": "Artwork 2",
+      "src": null,
+      "caption": ""
+    },
+    {
+      "title": "Visualisation 1",
+      "src": null,
+      "caption": ""
+    },
+    {
+      "title": "Visualisation 2",
+      "src": null,
+      "caption": ""
+    },
+    {
+      "title": "Artwork 3",
+      "src": null,
+      "caption": ""
+    },
+    {
+      "title": "Artwork 4",
+      "src": null,
+      "caption": ""
+    }
   ],
-  "music": { "note": "[Tracks or embed] The same tracks play from the Radio tower in the town.", "tracks": [] },
+  "music": {
+    "note": "The town radio plays royalty-free tracks; the jukebox in the Radio hut plays my picks.",
+    "station": [],
+    "picks": [],
+    "playlist": null,
+    "_doc": "station: [{title, artist, src:'/music/file.mp3', credit, license}] - only music you have the rights to (your own, CC0/CC-BY, royalty-free). picks: [{title, artist, youtube:'VIDEO_ID'}] - any song whose YouTube upload allows embedding. playlist: a Spotify/Apple Music URL or null."
+  },
   "dialogue": {
-    "guide_town": ["Welcome to Clock Gate Bay!", "Every building is a part of my work. The signs tell you which.", "The Lab behind me is where the research lives. There's a world model on the big screen inside."],
-    "guide_lab": ["That screen isn't a video. A tiny world model will be dreaming the town square live in your browser.", "The whiteboards are papers, and the desks hold the research projects. Press A to read them."],
-    "kid": ["Every cabinet in the Arcade is a real project.", "Some have live demos. Bet you can't play them all!"],
-    "sign": ["CLOCK GATE BAY", "↑ Lab · Clock Gate · Gallery", "↓ Home · Arcade · Radio · Beach"],
-    "shelf": ["A shelf of papers on world models, JEPA and latent dynamics. [Reading list coming soon]"],
-    "bed": ["A comfy bed. Your Projectdex is saved automatically."],
-    "tv": ["It's showing a speedrun of this very town."],
-    "radio_desk": ["The mixing desk hums. Try the jukebox."]
+    "guide_town": [
+      "Welcome to Clock Gate Bay!",
+      "Every building is a part of my work. The signs tell you which.",
+      "The Lab behind me is where the research lives. There's a world model on the big screen inside."
+    ],
+    "guide_lab": [
+      "That big screen is a world model trained on this town. It runs in your browser.",
+      "Talk to me at the plinth if you want to step inside its dream.",
+      "The whiteboards are papers, and the desks hold the research projects. Press A to read them."
+    ],
+    "kid": [
+      "Every cabinet in the Arcade is a real project.",
+      "Some have live demos. Bet you can't play them all!"
+    ],
+    "sign": [
+      "CLOCK GATE BAY",
+      "↑ Lab · Clock Gate · Gallery",
+      "↓ Home · Arcade · Radio · Beach"
+    ],
+    "shelf": [
+      "A shelf of papers on world models, JEPA and latent dynamics."
+    ],
+    "bed": [
+      "A comfy bed. Your Projectdex is saved automatically."
+    ],
+    "tv": [
+      "It's showing a speedrun of this very town."
+    ],
+    "radio_desk": [
+      "The mixing desk hums. Try the jukebox."
+    ],
+    "guide_town_hex": [
+      "Did you see the paint on the pier? Someone from Zaun passed through.",
+      "Blue light, pink spray. Some shows stay with you."
+    ],
+    "crystal": [
+      "A hexagonal crystal, humming blue. Someone in Piltover will miss this.",
+      "You pocket it. Somewhere down the pier, a spray can rattles."
+    ],
+    "crystal_after": [
+      "Just sand where the crystal was. The pier looks different, though."
+    ],
+    "phone_quiet": [
+      "A red rotary phone, half buried in the sand. The line is dead.",
+      "Come back in the evening."
+    ],
+    "phone": [
+      "You pick up. A hiss on the line, then a calm voice:",
+      "\"Shift detected at Clock Gate Bay. Do not be alarmed. Objects may behave unusually.\""
+    ],
+    "shift_kid": [
+      "The ducks are floating again.",
+      "Don't look at the floppy disk too long."
+    ],
+    "shift_guide": [
+      "Have we always had this many corridors?",
+      "I'm sure the gate faced the other way this morning."
+    ]
   }
 }

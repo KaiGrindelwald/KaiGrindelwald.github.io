@@ -27,17 +27,17 @@ export function panelHtml(id: string): string {
       return `<div class="detail"><div class="d-head"><h2>Experience</h2><span class="stack">Bookshelf</span></div><ul class="hl">${site.experience.map((e: string) => `<li>${fmt(e)}</li>`).join('')}</ul></div>`;
     case 'research':
       return `<div class="detail"><div class="d-head"><h2>Research</h2><span class="stack">Whiteboards</span></div>
-        <ul class="hl">${site.research.map((r: any) => `<li><b>${fmt(r.title)}</b><br><span class="stack">${fmt(r.venue)}</span></li>`).join('')}</ul>
-        <p class="role">Research projects: ${projects.filter((p) => p.where === 'lab').map((p) => esc(p.name)).join(' · ')} (the desks and shelf).</p></div>`;
+        <ul class="hl">${site.research.map((r: any) => {
+          const l = r.links || {};
+          const link = l.paper ? ` <a class="link" href="${esc(l.paper)}" target="_blank" rel="noopener">paper</a>` : '';
+          return `<li><b>${fmt(r.title)}</b><br><span class="stack">${fmt(r.venue)}</span>${link}</li>`;
+        }).join('')}</ul>
+        <p class="role">Research projects: ${projects.filter((p) => p.where === 'lab').map((p) => esc(p.name)).join(' · ')} (the desks).</p></div>`;
     case 'worldmodel':
       return `<div class="detail"><div class="d-head"><h2>The dreaming screen</h2><span class="stack">World-model exhibit</span></div>
-        <p class="tag">A small world model trained on this town will predict each frame here, live in your browser, and you'll be able to walk around inside its dream. It's being trained now.</p>
-        <p class="role">Until then: the research behind it is on the whiteboards.</p></div>`;
-    case 'music':
-      return `<div class="detail"><div class="d-head"><h2>Radio</h2><span class="stack">Jukebox</span></div><p class="tag">${fmt(site.music.note)}</p>
-        ${site.music.tracks.length ? `<ul class="hl">${site.music.tracks.map((t: any) => `<li><a href="${esc(t.src)}">${esc(t.title)}</a></li>`).join('')}</ul>` : ''}</div>`;
+        <p class="tag">A small world model trained on this town. Talk to the engineer in the Lab to step inside its dream.</p></div>`;
     case 'bottle':
-      return `<div class="detail"><div class="d-head"><h2>Message in a bottle</h2><span class="stack">Beach</span></div><p class="tag">"Easter eggs wash up on this beach. Check back."</p></div>`;
+      return `<div class="detail"><div class="d-head"><h2>Message in a bottle</h2><span class="stack">Beach</span></div><p class="tag">"Easter eggs wash up on this beach. Some only at night; some only when the phone rings."</p></div>`;
     default:
       if (id.startsWith('art:')) {
         const a = site.art[Number(id.slice(4))] || { title: 'Artwork', caption: '' };

@@ -126,7 +126,7 @@
         "Bhashini"
       ],
       "year": 2026,
-      "role": "Team 31, Megathon 2026. [Your part]",
+      "role": "Team 31, Megathon 2026.",
       "metric": {
         "value": "3 langs",
         "label": "OCR, speech and translation in EN / HI / TE"
@@ -184,7 +184,7 @@
         "HDF5"
       ],
       "year": 2026,
-      "role": "[Solo / team]",
+      "role": "Course project, Introduction to NLP, IIIT Hyderabad.",
       "metric": {
         "value": "0.74",
         "label": "English probe macro-F1 on 6 moral-foundation classes (chance 0.17)"
@@ -204,23 +204,25 @@
     {
       "slug": "claude-rig",
       "name": "claude-rig",
-      "tagline": "My Claude Code setup as an installable plugin marketplace: guardrail hooks, review and debug subagents, curated MCP servers and skills with evals.",
+      "tagline": "My Claude Code setup as an installable plugin marketplace: two MCP servers I wrote, skills with eval suites, guardrail hooks and subagents.",
       "stack": [
         "Claude Code",
         "MCP",
         "Python",
+        "pytest",
         "PowerShell"
       ],
       "year": 2026,
       "role": "Solo",
       "metric": {
-        "value": "5 hooks",
-        "label": "shell guard, file protection, auto-format, notify, repo context"
+        "value": "2 MCP servers",
+        "label": "warehouse SQL and arXiv reading, 40 tests over a real MCP client"
       },
       "highlights": [
-        "PreToolUse guards block force pushes, root deletes, pipe-to-shell and secret reads before they run; 44 tests drive the hooks exactly as Claude Code does",
-        "Four subagents (code reviewer, debugger, test writer, research scout) with scoped tools and models",
-        "One installer that backs up and merges an existing setup instead of overwriting it"
+        "warehouse-mcp: schema search, policy retrieval and read-only SQL over the warehouse-agent DuckDB warehouse, behind an AST guard, a read-only connection, PII-dropping views and a row cap; every query audited",
+        "research-mcp: arXiv search, BibTeX and section-by-section PDF reading, rate-limited to arXiv's terms and fetching only from arXiv hosts",
+        "Skills for data analysis, paper triage and resume tailoring, each with a claude plugin eval suite that compares runs with and without the plugin",
+        "PreToolUse hooks block force pushes, root deletes and secret reads before they run; 44 tests drive them exactly as Claude Code does"
       ],
       "links": {
         "code": "https://github.com/KaiGrindelwald/claude-rig",
